@@ -1,6 +1,6 @@
 export THEOS = /mnt/big_storage/theos
 export ARCHS = armv7
-export TARGET = iphone:clang:6.1:6.1
+export TARGET = iphone:clang:6.1:4.0
 
 include $(THEOS)/makefiles/common.mk
 

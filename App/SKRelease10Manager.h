@@ -41,4 +41,7 @@ extern NSString * const SKRelease10ThemeDidChangeNotification;
 
 // GitHub Update Check
 - (void)checkForUpdatesFromPresenter:(UIViewController *)presenter;
++ (BOOL)useOpenGLES1;
++ (void)setUseOpenGLES1:(BOOL)enabled;
++ (void)applyThemeToButton:(UIButton *)btn bgColor:(UIColor *)bg textColor:(UIColor *)fg;
 @end

@@ -1,3 +1,4 @@
+#import <QuartzCore/QuartzCore.h>
 #import "SKRelease10Manager.h"
 #import "SKTileLoader.h"
 #import "SKLocalization.h"
@@ -455,6 +456,28 @@ NSString * const SKRelease10ThemeDidChangeNotification = @"SKRelease10ThemeDidCh
                                             otherButtonTitles:nil] autorelease];
         [av show];
     }];
+}
+
+
++ (BOOL)useOpenGLES1 {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:@"sk_use_opengl_es1"];
+}
+
++ (void)setUseOpenGLES1:(BOOL)enabled {
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    [ud setBool:enabled forKey:@"sk_use_opengl_es1"];
+    [ud synchronize];
+}
+
++ (void)applyThemeToButton:(UIButton *)btn bgColor:(UIColor *)bg textColor:(UIColor *)fg {
+    if (!btn) return;
+    // На iOS 4-6 RoundedRect всегда рисует белое стекло; используем Custom + слой
+    btn.backgroundColor = bg ? bg : [UIColor colorWithRed:0.14 green:0.16 blue:0.20 alpha:0.95];
+    [btn setTitleColor:(fg ? fg : [UIColor whiteColor]) forState:UIControlStateNormal];
+    btn.layer.cornerRadius = 8.0f;
+    btn.layer.masksToBounds = YES;
+    btn.layer.borderWidth = 1.0f;
+    btn.layer.borderColor = [[UIColor colorWithWhite:1.0 alpha:0.18] CGColor];
 }
 
 @end

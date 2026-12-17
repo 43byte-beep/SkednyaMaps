@@ -220,7 +220,7 @@
     self.trafficBadgeLabel.hidden = !showTraffic || !self.navBanner.hidden;
     self.trafficBadgeLabel.frame = CGRectMake(10.0, topClearY, 108.0, 24.0);
 
-    CGFloat compassY = topClearY + 54.0;
+    CGFloat compassY = topClearY + 28.0;
     self.compassView.frame = CGRectMake(w - 44.0, compassY, 36.0, 36.0);
     self.gpsButton.frame = CGRectMake(w - 44.0, compassY + 42.0, 36.0, 36.0);
 
